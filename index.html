@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStoreUA - Інтернет-магазин книг</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#">
+                    <i class="fas fa-book"></i>
+                    <span>BookStore</span><span class="logo-ua">UA</span>
+                </a>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Головна</a></li>
+                    <li><a href="#categories" class="nav-link">Категорії</a></li>
+                    <li><a href="#new" class="nav-link">Новинки</a></li>
+                    <li><a href="#bestsellers" class="nav-link">Хіти</a></li>
+                    <li><a href="#cart" class="nav-link cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Пошук книг...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <!-- Результати пошуку додаються через JS -->
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Банер -->
+    <section class="banner" id="home">
+        <div class="container">
+            <div class="banner-content">
+                <h1>Книги - це двері у світ мрій</h1>
+                <p>Більше 30 000 книг українською та іноземними мовами. Знижки до -40%!</p>
+                <a href="#categories" class="btn">Перейти до каталогу</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Новинки (слайдер) -->
+    <section class="new-books" id="new">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-star"></i> Новинки</h2>
+            <div class="swiper new-books-slider">
+                <div class="swiper-wrapper">
+                    <!-- Слайди додаються через JS -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хіти продажів (слайдер) -->
+    <section class="bestsellers" id="bestsellers">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Хіти продажів</h2>
+            <div class="swiper bestsellers-slider">
+                <div class="swiper-wrapper">
+                    <!-- Слайди додаються через JS -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+       <!-- Фільтри -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="categoryFilter"><i class="fas fa-list"></i> Категорія</label>
+                    <select id="categoryFilter">
+                        <option value="all">Всі категорії</option>
+                        <option value="художні">Художні</option>
+                        <option value="навчальні">Навчальні</option>
+                        <option value="електронні">Електронні</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="authorFilter"><i class="fas fa-user-edit"></i> Автор</label>
+                    <select id="authorFilter">
+                        <option value="all">Всі автори</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="genreFilter"><i class="fas fa-bookmark"></i> Жанр</label>
+                    <select id="genreFilter">
+                        <option value="all">Всі жанри</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="publisherFilter"><i class="fas fa-building"></i> Видавництво</label>
+                    <select id="publisherFilter">
+                        <option value="all">Всі видавництва</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="priceFilter"><i class="fas fa-sort-amount-down"></i> Ціна</label>
+                    <select id="priceFilter">
+                        <option value="all">За замовчуванням</option>
+                        <option value="expensive">Від дорогих до дешевих</option>
+                        <option value="cheap">Від дешевих до дорогих</option>
+                    </select>
+                </div>
+                
+                <button id="resetFilters" class="btn-outline">
+                    <i class="fas fa-redo"></i> Скинути
+                </button>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Категорії товарів -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-th-large"></i> Категорії книг</h2>
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="художні">Художні</button>
+                <button class="category-tab" data-category="навчальні">Навчальні</button>
+                <button class="category-tab" data-category="електронні">Електронні</button>
+            </div>
+            
+            <div class="products-container">
+                <div class="products-grid">
+                    <!-- Картки товарів додаються через JS -->
+                </div>
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>За вашим запитом нічого не знайдено</h3>
+                    <p>Спробуйте змінити параметри пошуку або фільтри</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кошик покупок -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Кошик</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Ваш кошик порожній</p>
+            </div>
+            <div class="cart-items">
+                <!-- Товари в кошику додаються через JS -->
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Всього:</span>
+                <span class="total-price">0 ₴</span>
+            </div>
+            <button class="btn checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Оформити замовлення
+            </button>
+        </div>
+    </div>
+
+    <!-- Сторінка товару -->
+    <div class="product-overlay" id="productOverlay"></div>
+    <div class="product-modal" id="productModal">
+        <div class="product-modal-content">
+            <!-- Вміст додається через JS -->
+        </div>
+        <button class="close-product"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Форма оформлення замовлення -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3><i class="fas fa-clipboard-list"></i> Оформлення замовлення</h3>
+                <button class="close-checkout"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="fullName">Повне ім'я *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Адреса доставки *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="payment">Спосіб оплати</label>
+                    <select id="payment">
+                        <option value="card">Оплата карткою</option>
+                        <option value="cash">Готівкою при отриманні</option>
+                    </select>
+                </div>
+                <div class="order-summary">
+                    <h4>Ваше замовлення</h4>
+                    <div class="order-items" id="orderItems">
+                        <!-- Товари в замовленні додаються через JS -->
+                    </div>
+                    <div class="order-total">
+                        <span>Всього до сплати:</span>
+                        <span class="order-total-price">0 ₴</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn submit-order-btn">
+                    <i class="fas fa-check-circle"></i> Підтвердити замовлення
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BookStoreUA</h4>
+                    <p>Найбільший вибір книг українською мовою. Доставка по всій Україні.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="#">Художня література</a></li>
+                        <li><a href="#">Навчальна література</a></li>
+                        <li><a href="#">Електронні книги</a></li>
+                        <li><a href="#">Дитячі книги</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакти</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +380 (44) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@bookstore.ua</li>
+                        <li><i class="fas fa-map-marker-alt"></i> м. Київ, вул. Хрещатик, 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BookStoreUA. Всі права захищено.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипти -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
